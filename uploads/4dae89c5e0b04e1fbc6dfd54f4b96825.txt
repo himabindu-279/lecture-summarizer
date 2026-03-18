@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Local Business Finder</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+<style>
+html {
+    height: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    min-height: 100%;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,0.65),
+            rgba(255,255,255,0.65)
+        ),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    text-align: center;
+}
+header {
+    background: #007bff;
+    color: white;
+    padding: 20px 40px;
+    font-size: 24px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: white;
+}
+
+.header-right {
+    display: flex;
+    gap: 20px;
+}
+
+.auth-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border: 1.5px solid transparent;
+    border-radius: 5px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.auth-link:hover {
+    background-color: #ff6600;
+    border-color: white;
+    color: white;
+}
+
+button,
+#search,
+#category {
+    margin: 10px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    background: #ff6600;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e65c00;
+}
+
+#search {
+    width: 60%;
+}
+#category {
+    width: 30%;
+}
+
+#business-list,
+#home-services,
+#food-services,
+#health-services,
+#education-services {
+    background: transparent;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.business {
+    background: white;
+    padding: 15px;
+    width: 300px;
+    margin: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.business img {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.business h2 {
+    color: #007bff;
+}
+
+.register-btn {
+    margin-top: 10px;
+    background: #ff6600;
+    padding: 10px;
+    border-radius: 5px;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.registration-form {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: white;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.registration-form input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px;
+}
+
+/* BACK ARROW */
+.back-arrow {
+    position: fixed;
+    top: 90px;
+    left: 20px;
+    font-size: 22px;
+    background: #007bff;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    z-index: 1000;
+}
+
+.back-arrow:hover {
+    background: #0056b3;
+}
+
+/* FOOTER (NEW) */
+footer {
+    background: #222;
+    color: #ddd;
+    padding: 2px 2px 2px;
+    margin-top: 40px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    text-align: left;
+}
+
+.footer-section {
+    min-width: 100px;
+    margin: 10px;
+}
+
+.footer-section h3 {
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.footer-section a {
+    display: block;
+    color: #bbb;
+    text-decoration: none;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.footer-section a:hover {
+    color: #ff6600;
+}
+
+.footer-bottom {
+    border-top: 1px solid #444;
+    margin-top: 20px;
+    padding-top: 5px;
+    font-size: 13px;
+    color: #aaa;
+}
+/* FORMS (LOGIN / SIGNUP / SERVICE REG) */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    width: 320px;
+    border-radius: 10px;
+}
+
+.modal-content input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+.modal-content h2 {
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    font-size: 14px;
+}
+
+
+</style>
+</head
+
+<body>
+<div id="backArrow" class="back-arrow" onclick="goBack()">←</div>
+
+<header>
+  <div class="header-left">
+    <img src="https://via.placeholder.com/40x40?text=Logo" alt="Logo" class="logo" />
+    LocalHub
+  </div>
+  <div class="header-right">
+   <span class="auth-link" onclick="openLogin()">Login</span>
+    <span class="auth-link" onclick="openSignup()">Sign Up</span>
+  </div>
+</header>
+
+<select id="category">
+  <option value="services">General Services</option>
+  <option value="cleaning">House Cleaning</option>
+  <option value="plumbing">Plumbing</option>
+  <option value="food">Food</option>
+  <option value="healthcare">Healthcare</option>
+  <option value="education">Education</option>
+</select>
+
+<button onclick="getLocation()">Find Nearby Resources</button>
+<input type="text" id="search" placeholder="Search businesses..." onkeyup="searchBusiness()" />
+
+<!-- MAIN MODULES -->
+<div id="business-list">
+  <div class="business" onclick="openHomeServices()" style="cursor:pointer">
+    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952" />
+    <h2>Home Services</h2>
+    <p>Cleaning, Plumbing, Electrical & More</p>
+  </div>
+
+  <div class="business" onclick="openFoodServices()" style="cursor:pointer">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" />
+    <h2>Food Services</h2>
+    <p>Order food near you</p>
+  </div>
+
+  <div class="business" onclick="openHealthServices()" style="cursor:pointer">
+    <img src="https://images.unsplash.com/photo-1580281657521-6c6a4c18f1d9" />
+    <h2>Healthcare Services</h2>
+    <p>Book appointments</p>
+  </div>
+
+  <div class="business" onclick="openEducationServices()" style="cursor:pointer">
+    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644" />
+    <h2>Education Services</h2>
+    <p>Enroll in courses</p>
+  </div>
+</div>
+
+<!-- MODULE CONTAINERS -->
+<div id="home-services" style="display:none"></div>
+<div id="food-services" style="display:none"></div>
+<div id="health-services" style="display:none"></div>
+<div id="education-services" style="display:none"></div>
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <h2>Login</h2>
+    <input type="text" placeholder="Username" />
+    <input type="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <p>No account? <a href="#" onclick="switchToSignup()">Create one</a></p>
+    <button onclick="closeModals()">Close</button>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div id="signupModal" class="modal">
+  <div class="modal-content">
+    <h2>Create Account</h2>
+    <input type="text" placeholder="Full Name" />
+    <input type="email" placeholder="Email" />
+    <input type="password" placeholder="Password" />
+    <button onclick="signup()">Sign Up</button>
+    <p>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+    <button onclick="closeModals()">Close</button>
+  </div>
+</div>
+
+
+<!-- REGISTRATION FORM -->
+<div id="registration-form" class="registration-form">
+  <h2 id="form-title"></h2>
+  <form onsubmit="registerService(event)">
+    <input type="text" required placeholder="Your Name" />
+    <input type="email" required placeholder="Your Email" />
+    <input type="tel" required placeholder="Your Phone" />
+    <input type="text" required placeholder="Your Address" />
+    <button type="submit">Submit</button>
+    <button type="button" onclick="closeForm()">Cancel</button>
+  </form>
+</div>
+
+<!-- FOOTER (NEW) -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>About Us</h3>
+      <a href="#">Our Mission</a>
+      <a href="#">Careers</a>
+    </div>
+
+    <div class="footer-section">
+      <h3>Help Desk</h3>
+      <a href="#">FAQs</a>
+      <a href="#">Report an Issue</a>
+    </div>
+
+    <div class="footer-section">
+      <h3>Support Us</h3>
+      <a href="#">Partner With Us</a>
+      <a href="#">Advertise</a>
+    </div>
+
+    <div class="footer-section">
+      <h3>Legal</h3>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+    </div>
+
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <a href="#">Customer Care</a>
+      <a href="#">Feedback</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Local Business Finder. All rights reserved.
+  </div>
+</footer>
+
+<script>
+/* YOUR EXISTING SCRIPT – UNCHANGED */
+const homeServices = [
+  { name: "House Cleaning", img: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea" },
+  { name: "Plumbing", img: "https://images.unsplash.com/photo-1590086782792-42dd2350140d" },
+  { name: "Electrical Services", img: "https://images.unsplash.com/photo-1581091870627-3c8c81e53f25" },
+  { name: "AC Repair", img: "https://images.unsplash.com/photo-1597008641621-6b34c1c7d3d1" },
+  { name: "Painting Services", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c" },
+  { name: "Pest Control", img: "https://images.unsplash.com/photo-1586201375761-83865001e31b" },
+  { name: "Gardening", img: "https://images.unsplash.com/photo-1598514983645-d88c5c61a8b4" },
+    ];
+const foodItems = [
+  { name: "Veg Biryani", img: "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d5e" },
+  { name: "Chicken Biryani", img: "https://images.unsplash.com/photo-1600628422019-7ad52c35c2de" },
+  { name: "Pizza", img: "https://images.unsplash.com/photo-1548365328-9f547fb095c9" },
+  { name: "Burger", img: "https://images.unsplash.com/photo-1550547660-d9450f859349" },
+  { name: "Samosa", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950" },
+  { name: "Idli & Sambar", img: "https://images.unsplash.com/photo-1626776877185-b1c1a9b27c4d" },
+  { name: "Fried Rice", img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b" },
+  { name: "Noodles", img: "https://images.unsplash.com/photo-1585032226651-759b368d7246" },
+];
+const healthServices = [
+  { name: "General Physician", img: "https://images.unsplash.com/photo-1606813902917-5d06b4dff6b7" },
+  { name: "Dental Care", img: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5" },
+  { name: "Eye Care", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b" },
+  { name: "Physiotherapy", img: "https://images.unsplash.com/photo-1594824476967-48c8b964273f" },
+  { name: "Lab Tests", img: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b" },
+];
+const educationServices = [
+  { name: "Web Development Course", img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c" },
+  { name: "Data Science & AI", img: "https://images.unsplash.com/photo-1555949963-aa79dcee981c" },
+  { name: "Digital Marketing", img: "https://images.unsplash.com/photo-1557838923-2985c318be48" },
+  { name: "Spoken English Training", img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f" },
+  { name: "Competitive Exam Coaching", img: "https://images.unsplash.com/photo-1584697964190-5f2c9c1a1b2b" },
+];
+
+function openHomeServices() {
+  showModule("home-services", homeServices, "Register");
+}
+function openFoodServices() {
+  showModule("food-services", foodItems, "Order");
+}
+function openHealthServices() {
+  showModule("health-services", healthServices, "Book");
+}
+function openEducationServices() {
+  showModule("education-services", educationServices, "Enroll");
+}
+
+function showModule(id, data, btn) {
+  hideAll();
+  const c = document.getElementById(id);
+  c.style.display = "flex";
+  c.innerHTML = "";
+  data.forEach((d) => {
+    c.innerHTML += `<div class="business"><img src="${d.img}"><h2>${d.name}</h2><button class="register-btn" onclick="showRegistration('${d.name}')">${btn}</button></div>`;
+  });
+}
+function hideAll() {
+  document.getElementById("business-list").style.display = "none";
+  ["home-services", "food-services", "health-services", "education-services"].forEach((id) =>
+    document.getElementById(id).style.display = "none"
+  );
+}
+function showRegistration(name) {
+  hideAll();
+  document.getElementById("registration-form").style.display = "flex";
+  document.getElementById("form-title").innerText = name;
+}
+function closeForm() {
+  document.getElementById("registration-form").style.display = "none";
+  document.getElementById("business-list").style.display = "flex";
+}
+function registerService(e) {
+  e.preventDefault();
+  alert("Success!");
+  closeForm();
+}
+function searchBusiness() {
+  let i = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".business").forEach((b) => {
+    b.style.display = b.innerText.toLowerCase().includes(i) ? "block" : "none";
+  });
+}
+function getLocation() {
+  navigator.geolocation.getCurrentPosition((p) => {
+    window.open(`https://www.google.com/maps/@${p.coords.latitude},${p.coords.longitude},15z`);
+  });
+}
+function showBackArrow() {
+  document.getElementById("backArrow").style.display = "block";
+}
+
+function hideBackArrow() {
+  document.getElementById("backArrow").style.display = "none";
+}
+
+function goBack() {
+  hideBackArrow();
+  document.getElementById("registration-form").style.display = "none";
+  hideAll();
+  document.getElementById("business-list").style.display = "flex";
+}
+
+/* MODIFY ONLY THESE FUNCTIONS (logic unchanged) */
+function showModule(id, data, btn) {
+  hideAll();
+  showBackArrow();
+  const c = document.getElementById(id);
+  c.style.display = "flex";
+  c.innerHTML = "";
+  data.forEach((d) => {
+    c.innerHTML += `<div class="business">
+      <img src="${d.img}">
+      <h2>${d.name}</h2>
+      <button class="register-btn" onclick="showRegistration('${d.name}')">${btn}</button>
+    </div>`;
+  });
+}
+
+function showRegistration(name) {
+  hideAll();
+  showBackArrow();
+  document.getElementById("registration-form").style.display = "flex";
+  document.getElementById("form-title").innerText = name;
+}
+
+function closeForm() {
+  hideBackArrow();
+  document.getElementById("registration-form").style.display = "none";
+  document.getElementById("business-list").style.display = "flex";
+}
+
+/* LOGIN & SIGNUP */
+function openLogin(){document.getElementById("loginModal").style.display="flex"}
+function openSignup(){document.getElementById("signupModal").style.display="flex"}
+function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.style.display="none")}
+function switchToSignup(){closeModals();openSignup()}
+function switchToLogin(){closeModals();openLogin()}
+
+function login(){alert("Login successful");closeModals();}
+function signup(){alert("Account created successfully");closeModals();}
+</script>
+<!-- ================= EXTRA MODULES (ADDED WITHOUT TOUCHING EXISTING CODE) ================= -->
+
+<section style="padding:40px 20px;text-align:center;">
+  <h2>User Profile & Dashboard</h2>
+  <div style="background:#ffffffdd;max-width:400px;margin:15px auto;padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.15);">
+    <p><b>Name:</b> Guest User</p>
+    <p><b>Email:</b> guest@example.com</p>
+    <p><b>Bookings:</b> 2</p>
+    <button onclick="alert('Profile editing coming soon')">Edit Profile</button>
+  </div>
+</section>
+
+<section style="padding:40px 20px;text-align:center;">
+  <h2>Service Provider Dashboard</h2>
+  <div style="background:#ffffffdd;max-width:400px;margin:15px auto;padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.15);">
+    <input style="width:100%;padding:10px;margin:8px 0" placeholder="Service Name">
+    <input style="width:100%;padding:10px;margin:8px 0" placeholder="Price">
+    <button onclick="alert('Service Added Successfully')">Add Service</button>
+  </div>
+</section>
+
+<section style="padding:40px 20px;text-align:center;">
+  <h2>Booking & Scheduling</h2>
+  <div style="background:#ffffffdd;max-width:400px;margin:15px auto;padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.15);">
+    <input type="date" style="width:100%;padding:10px;margin:8px 0">
+    <input type="time" style="width:100%;padding:10px;margin:8px 0">
+    <button onclick="alert('Booking Confirmed')">Confirm Booking</button>
+  </div>
+</section>
+
+<section style="padding:40px 20px;text-align:center;">
+  <h2>Ratings & Reviews</h2>
+  <div style="background:#ffffffdd;max-width:400px;margin:15px auto;padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.15);">
+    ⭐⭐⭐⭐☆
+    <p>“Very fast service and polite staff.”</p>
+    <small>– Verified Customer</small>
+  </div>
+</section>
+
+</body>
+</html> 
